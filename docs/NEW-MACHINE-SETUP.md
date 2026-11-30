@@ -94,8 +94,8 @@ standards, and writing rules) plus all the slash commands and skills.
 Verify the commands and skills landed:
 
 ```bash
-ls ~/.claude/commands/ | wc -l     # expect ~23 .md files, not 1
-ls ~/.claude/skills/               # expect deploy, frontend-design, invoice-parser-gen
+ls ~/.claude/commands/ | wc -l     # expect ~20 .md files, not 1
+ls ~/.claude/skills/               # expect checkpoint, deploy
 ```
 
 If `commands/` has only `setup.md`, you are running an old snapshot that
@@ -208,7 +208,7 @@ mkdir /tmp/cc-test && cd /tmp/cc-test && claude
 |---|---|
 | Global conventions | `~/.claude/CLAUDE.md` |
 | Slash commands (`/setup`, `/polish`, `/critique`, …) | `~/.claude/commands/` |
-| Skills (`deploy`, `frontend-design`, `invoice-parser-gen`) | `~/.claude/skills/` |
+| Skills (`checkpoint`, `deploy`) | `~/.claude/skills/` |
 | Plugins (org-managed + marketplace) | `~/.claude/plugins/` |
 | Shared platform Terraform | `~/Development/aws-platform/terraform/` |
 | Architecture explainer | `~/Development/aws-platform/ARCHITECTURE.md` |

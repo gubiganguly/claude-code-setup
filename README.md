@@ -35,19 +35,16 @@ claude/
                              gitignored file holding this account's ID, state
                              bucket, hosted zone, and seed admin credentials.
                              The real one is NEVER in this repo.
-  commands/                  All 23 slash commands. /setup scaffolds a project's
+  commands/                  All 20 slash commands. /setup scaffolds a project's
                              context/ and docs/ folders plus its CLAUDE.md; the
                              rest are the design workflow (/polish, /critique,
-                             /audit, /teach-impeccable, …), /architecture,
-                             /readme, and the invoice commands. The global
-                             CLAUDE.md references these by name, so a machine
-                             without them is broken.
+                             /audit, /teach-impeccable, …), /architecture, and
+                             /readme. The global CLAUDE.md references these by
+                             name, so a machine without them is broken.
   skills/deploy/             The /deploy procedure. The terraform and templates
                              it drives live in aws-deploy-kit/ (below).
   skills/checkpoint/         Reconciles docs against the code, cleans up dead
                              files, and writes HANDOFF.md for the next agent.
-  skills/frontend-design/    Invoked for every new page or screen.
-  skills/invoice-parser-gen/ Builds per-vendor invoice parsers.
 
 aws-deploy-kit/              The deployment machinery the /deploy skill drives.
                              bootstrap (state bucket) + platform (VPC, RDS) +

@@ -25,11 +25,11 @@ case "${1:-}" in
     mkdir -p claude/commands
     cp ~/.claude/commands/*.md claude/commands/
 
-    # ALL skills (deploy, frontend-design, invoice-parser-gen, ...)
+    # ALL skills (checkpoint, deploy, ...)
     rm -rf claude/skills
     mkdir -p claude/skills
     cp -R ~/.claude/skills/. claude/skills/
-    # Drop Python build artifacts that ride along with the invoice skill.
+    # Drop Python build artifacts if a skill ships any.
     find claude/skills -name '__pycache__' -type d -prune -exec rm -rf {} + 2>/dev/null || true
     find claude/skills -name '*.pyc' -delete 2>/dev/null || true
 
