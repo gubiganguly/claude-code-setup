@@ -324,10 +324,6 @@ The rules that make the rest work:
   tells were missing from the version before it. Word lists age fastest,
   structure and specificity slowest. Weight the structural rules, and
   re-research this section about every six months.
-- **If no `frontend-design` skill is installed**, this section plus UI & Design
-  Standards below is the design reference. Wherever this file or a slash
-  command says to use that skill first, reading these two sections satisfies
-  the step.
 
 ### Visual tells
 
@@ -868,19 +864,18 @@ difference between polished and cheap.
 
 ## Design Workflow — Claude Design Skills (every project)
 
-The Claude Design plugin skills (`frontend-design`, `teach-impeccable`,
-`polish`, `animate`, `critique`, `audit`, `extract`, `normalize`, etc.) are
-installed globally. The section above defines the WHAT (baseline rules); the
+The Claude Design plugin skills (`teach-impeccable`, `polish`, `animate`,
+`critique`, `audit`, `extract`, `normalize`, etc.) are installed globally. The section above defines the WHAT (baseline rules); the
 skills define the HOW (process). The skills read this file plus the project
 CLAUDE.md automatically, so both layers apply. How deep the workflow goes is
 NOT one-size-fits-all — it's chosen by the user per project at kickoff (step
 0 below) and recorded in the project CLAUDE.md.
 
 **Precedence** when guidance conflicts: project `## Design Context` section >
-this file > skill defaults. Known case: `frontend-design` discourages Inter as
-a default font — here Inter/Geist stays allowed for dense app/dashboard body
-UI, but only paired with a distinctive display font. Marketing and landing
-pages follow the skill fully: distinctive faces throughout, no Inter.
+this file > skill defaults. Known case: The AI Tells discourages Inter as a
+default font. Inter/Geist stays allowed for dense app/dashboard body UI, but
+only paired with a distinctive display font. Marketing and landing pages get
+distinctive faces throughout, no Inter.
 
 ### 0. Kickoff questions (ask the user once per new project, before any UI code)
 
@@ -892,12 +887,12 @@ branded.
 
 1. **Workflow depth** — how much of the design workflow applies here?
    - **Full**: everything below — kickoff, mockup approval before building
-     (step 2), `frontend-design` on all new UI, per-feature refinement
-     passes, milestone audits, flywheel. Default recommendation for
-     user-facing products.
-   - **Standard**: kickoff + `frontend-design` on new screens; refinement
-     passes (`/polish`, `/critique`, `/audit`, `/harden`) only before
-     deploys. Good for internal tools.
+     (step 2), the Building UI pass (step 3) on all new UI, per-feature
+     refinement passes, milestone audits, flywheel. Default recommendation
+     for user-facing products.
+   - **Standard**: kickoff + the Building UI pass (step 3) on new screens;
+     refinement passes (`/polish`, `/critique`, `/audit`, `/harden`) only
+     before deploys. Good for internal tools.
    - **Minimal**: kickoff identity kit only; all other skills on request.
      For PoCs, spikes, and throwaway demos.
 
@@ -955,12 +950,12 @@ branded.
 
 ### 3. Building UI
 
-- Invoke the `frontend-design` skill for every new page, screen, or
-  significant component. Never build UI cold.
+- Before building any new page, screen, or significant component, read **The
+  AI Tells** and **UI & Design Standards** above, plus the project's
+  `## Design Context`. Never build UI cold.
 - Before calling any screen done, walk **The AI Tells → Visual tells** and
-  confirm none of them shipped. That section is the checklist; the skill's own
-  "AI slop test" runs on top of it. Final gate: "if someone said AI made this,
-  would I have an argument?" If not, redesign.
+  confirm none of them shipped. That section is the checklist. Final gate: "if
+  someone said AI made this, would I have an argument?" If not, redesign.
 
 ### 4. Refinement passes (a feature isn't "done" until these ran)
 
