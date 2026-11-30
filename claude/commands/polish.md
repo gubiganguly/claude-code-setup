@@ -7,7 +7,7 @@ args:
     required: false
 ---
 
-**First**: Use the frontend-design skill for design principles and anti-patterns.
+**First**: Read **The AI Tells** and **UI & Design Standards** in the global `~/.claude/CLAUDE.md` for design principles and anti-patterns.
 
 Perform a meticulous final pass to catch all the small details that separate good work from great work. The difference between shipped and polished.
 

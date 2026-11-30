@@ -22,9 +22,9 @@ Attempt to gather these from the current thread or codebase.
 
 Do NOT proceed until you have answers. Guessing leads to inappropriate or excessive animation.
 
-### Use frontend-design skill
+### Read the design standards first
 
-Use the frontend-design skill for design principles and anti-patterns. Do NOT proceed until it has executed and you know all DO's and DON'Ts.
+Read **The AI Tells** and **UI & Design Standards** in the global `~/.claude/CLAUDE.md` for design principles and anti-patterns. Do NOT proceed until you have read both and know what they ban and what they require.
 
 ---
 
