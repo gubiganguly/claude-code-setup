@@ -294,7 +294,7 @@ rate-limited? Do errors leak internals? All five must be "no".
 
 ---
 
-## The AI Tells — never ship these (UI, copy, email, and code)
+## The AI Tells — never ship these (UI, copy, email, texts, and code)
 
 Everything in this section is the statistical median of training data. A model
 reaches for these when nothing told it to decide. None of them are bad in
@@ -305,28 +305,61 @@ the entire job.
 **The test, run on every deliverable before calling it done**: if someone said
 "AI made this", would I have an argument? If not, redo it.
 
-Two rules that make the rest work:
+The rules that make the rest work:
 - **A tell is only a tell when it's the default.** Any single item here can be
   the right call if it was chosen for a reason. Reaching for it because it came
   first is the failure.
-- **Escaping one reflex into another is not escaping.** Cream backgrounds and
-  brutalist borders are now their own defaults. Decide, don't swap.
+- **Escaping one reflex into another is not escaping.** When everyone fled the
+  purple gradient, the cream page with a serif headline became the new default
+  within months. Decide, don't swap.
+- **Clusters convict; a single marker rarely does.** Readers seldom suspect AI
+  from one phrase. Three tells on one screen or in one paragraph is a
+  signature. Hunt for clusters first.
+- **Scrubbing the surface is not the fix.** A piece can pass every list below
+  and still read as generated, because the failure is underneath: no position a
+  reader could disagree with, and no detail that could only have come from this
+  project. Fix those two and most tells never appear.
+- **This list drifts.** Last researched 2026-11-29. Each model generation drops
+  old tells and grows new ones: in Graphite's 2026 study, 55–72% of a model's
+  tells were missing from the version before it. Word lists age fastest,
+  structure and specificity slowest. Weight the structural rules, and
+  re-research this section about every six months.
+- **If no `frontend-design` skill is installed**, this section plus UI & Design
+  Standards below is the design reference. Wherever this file or a slash
+  command says to use that skill first, reading these two sections satisfies
+  the step.
 
 ### Visual tells
 
+**The current defaults.** These two are what unguided output looks like now, so
+they carry the most weight:
+- **The "tasteful" default**: a cream or off-white page (`#FAF8F5`,
+  `bg-stone-50`), a serif display face (Instrument Serif, Fraunces), and a
+  sage, forest-green, or terracotta accent, giving a calm editorial look to a
+  utility product. It is what a model produces when told not to look like AI.
+  Any two of the three together read as generated. Keep it for brands that are
+  actually editorial or hospitality.
+- **Untouched shadcn/ui**: `rounded-lg border bg-card shadow-sm` cards on the
+  stock slate or zinc base, default radius, default density. shadcn is a fine
+  base, but retheme tokens, radius, and density before building any screen.
+
 **Fonts**
-- **Never default to Inter** (~47% of AI output), Roboto, or Poppins. Inter and
-  Geist remain allowed for dense app/dashboard body UI per the Typography
-  section below, but never as the display face and never as the only font.
+- **Never default to Inter**, Roboto, or Poppins. Inter and Geist remain
+  allowed for dense app/dashboard body UI per the Typography section below, but
+  never as the display face and never as the only font.
 - The giveaway font set is **Inter + Space Grotesk + Instrument Serif + Geist**.
   Using two of them together is itself a tell. Reach instead for Satoshi,
-  General Sans, Söhne, Untitled Sans, Fraunces, Redaction, or Bricolage
-  Grotesque.
+  General Sans, Söhne, Untitled Sans, Redaction, or Bricolage Grotesque.
+  **Fraunces on a cream page has joined the default set**; this overrides its
+  place in the Typography list below.
 - **One word of the hero headline in italic serif** while the rest is sans.
   This read as taste for about six months. It is now the universal AI startup
   hero.
 - **Oversized italic serif as the display headline.** Set it roman, or pick a
   non-serif display face.
+- **Monospace as a tech costume**: tiny tracked-uppercase mono labels, mono
+  headings, mono body text outside code. Mono is for code and tabular data.
+- An oversized H1 with crushed letter-spacing sitting next to 11px UI text.
 - One font for headings, body, labels, and buttons.
 - Only weights 400 and 700. Use the 300–800 range and build hierarchy with it.
 - All-caps body text, and tracked-uppercase "eyebrow" labels above headings.
@@ -335,7 +368,10 @@ Two rules that make the rest work:
 - **Banned outright**: the indigo→purple gradient (`#6366F1`→`#A855F7`),
   lavender "vibecode purple" accents, Tailwind `blue-600` (`#2563EB`) as
   primary, `violet-500` as the reflex accent, and blue→purple gradients in any
-  form (41% of AI sites that use a gradient use this one).
+  form. This is the older tell. Builders now steer away from it, so avoiding it
+  proves nothing on its own.
+- **Cyan or neon on near-black**, and several saturated accents competing. One
+  dominant color, one accent, one neutral.
 - **Gradient text** on headings or metrics. Solid color only.
 - **`text-black` on `bg-white`** with a zero-saturation gray scale. Tint
   neutrals 3–5% toward the primary hue.
@@ -348,17 +384,26 @@ Two rules that make the rest work:
 - **The centered hero**: big heading, subtitle paragraph, one or two buttons,
   dead center. The most predictable opening on the web. Use a split or
   off-center composition.
+- **A full-viewport hero** (`h-screen`) that shows no hint of the next section.
 - **A badge or pill chip directly above the H1.** Delete it or fold it into the
   headline.
+- **A subline that restates its heading** in more words.
+- **Every button styled as primary**, or two equal-weight CTAs side by side. One
+  primary action per view.
 - **`grid-cols-3` for everything** (features, pricing, testimonials) and `1fr
   1fr` equal halves. Use asymmetric splits (`2fr 1fr`, 60/40).
 - **The hero → features → pricing → FAQ → CTA page order.** Reorder it.
 - **Identical feature cards**: icon on top, title, one vague line, same size,
   radius, and padding. If one feature matters more, make its card bigger.
-- **A colored 3–4px left border on cards.** The research calls this "almost as
-  reliable as em-dashes" for detecting AI. Never use it.
+- **A colored 3–4px left border on cards**, a colored top-edge stripe, or a
+  thick one-sided border on a rounded card. One designer's line, now widely
+  repeated, is that this is nearly as reliable a sign of generated UI as em
+  dashes were for text. Never use it.
 - **The stats banner row** ("10K+ Users", "99.9% Uptime") and the hero metric
   template (big number, small label, three across, gradient accent).
+- **The stock dashboard shell**: left sidebar, top bar, a row of KPI cards, a
+  table, an activity feed, laid out before anyone asked what this user does
+  most.
 - **Numbered 1-2-3 step sections**, and tiny numbers beside headings.
 - **Nested cards**, uniform `max-w-7xl`, and `py-20` on every section.
 - One border radius everywhere, especially `rounded-2xl` on all cards and
@@ -367,84 +412,281 @@ Two rules that make the rest work:
 - A 1px hairline border *plus* a wide diffuse shadow. Commit to a defined edge
   or to soft elevation, not both.
 
+**Decoration**
+
+Gallery effects nobody chose. Delete them, or tie them to a real state.
+- Grid-line or dot-grid page backgrounds, and repeating-gradient stripes.
+- Animated or glowing gradient borders, cursor-following spotlight glows, and
+  floating particles or "meteors".
+- **A sparkle icon or ✨ on anything labeled AI**, and shimmer-text loaders for
+  ordinary async work.
+- Status dots that reflect no status, and tabs or callouts cycling
+  red/blue/green/orange for no reason.
+
 **Components & imagery**
-- **The terminal mockup with three red/yellow/green dots** (61% of AI-built
-  developer-tool sites). Use a real screenshot or a plain code block.
+- **The terminal mockup with three red/yellow/green dots.** Use a real
+  screenshot or a plain code block.
 - **Fake dashboard preview cards** with invented numbers ("Total Revenue:
   $12,345"). Show the real product or show nothing.
 - **A grayscale "Trusted by" logo bar**, especially with placeholder logos.
+- **Lucide icons at stock size and stroke, one per card.** Lucide stays the
+  default set (see Craft details); the tell is leaving it untuned and putting
+  an icon on everything.
 - **Emoji as nav or feature icons**, and the single huge rounded-square icon
   tile centered above a heading.
+- **Generated imagery**: the yellow-sepia cast of image-model output, plastic
+  over-symmetric 3D blobs, garbled text on signs and screens, glossy AI food
+  and headshots, CSS blobs standing in for photos, and image styles that
+  change from section to section. Use real screenshots and real photos, or no
+  image.
 - Hand-drawn or shape-assembled SVG illustrations, and generic mascot blobs.
 - **"Built with ❤️"** footers.
 
 **Motion**
 - **The same fade-up on every element**, `duration-300` on everything,
   `ease-in-out` as the only curve, and linear 0/100/200/300ms stagger.
+- **`whileHover={{ scale: 1.05 }}` on every card**, `data-aos="fade-up"` on
+  every section, and the same hover-zoom on every image.
+- **Entrance animations that leave content at `opacity: 0`** until a script
+  fires, so an FAQ looks empty and the page is blank on a slow connection.
+  Content is visible at rest.
+- Scroll-jacking, and bounce or elastic overshoot on routine UI.
+- Features that exist only on hover.
 - Hover states that do nothing, and buttons that snap with no `:active` state.
 - `transition-all`. Target specific properties.
 - Decorative pulsing status dots, fake blinking cursors, "New" badges with
   `animate-pulse`, and auto-scrolling marquees.
 
+### Shipped-product tells (what nobody checked)
+
+This is how a visitor or a developer spots a vibe-coded site without judging
+the design at all. Each item means nobody looked after generation. Run this
+pass before anything goes live.
+
+- **Scaffold metadata**: a page title still reading "Create Next App", "Vite
+  App", or "Lovable Generated Project"; a default or missing favicon; no Open
+  Graph image; a stale copyright year.
+- **Builder residue**: an "Edit with Lovable" style badge, a `*.lovable.app`,
+  `*.bolt.host`, or `*.replit.app` address handed out as the product URL, and
+  scaffold comments such as `<!-- Hero -->` left in the markup.
+- **Dead UI**: `href="#"`, buttons with empty handlers, nav links that 404, a
+  form with no success or error state, a bare "Something went wrong".
+- **Invented proof**: testimonials from John Doe, Jane Smith, or "Sarah, CEO";
+  (555) phone numbers; round-number stats nobody measured ("Trusted by 10,000+
+  teams"); no About, Contact, or Privacy page. Use real named quotes or leave
+  the section out.
+- **SEO cargo cult**: a `keywords` meta tag, hreflang on a one-language site,
+  hidden headings, skipped heading levels, and content that exists only after
+  JavaScript runs.
+- **Visible in DevTools**: `console.log` noise, `localhost:3000` in the bundle,
+  secrets under `NEXT_PUBLIC_` or `VITE_`, auth that is a localStorage flag,
+  and a database with row-level security off or a policy of `USING (true)`.
+- **Missing controls**: no rate limit on LLM or auth endpoints, unverified
+  payment webhooks, wildcard CORS, negative quantities or prices accepted.
+  Security Standards above is the full gate; these are the ones generated apps
+  skip most.
+- **Weight and breakage**: multi-megabyte hero PNGs, no lazy loading,
+  horizontal scroll on mobile, and missing loading, empty, and error states.
+
 ### Writing tells
 
-The em-dash ban and banned-word list in the Writing standards section are the
-baseline. These are the rest, and they matter more, because they survive a
-find-and-replace.
+The em-dash ban and the banned-word list in the Writing standards section stay
+as house style, because readers still police both. Neither proves anything
+anymore. The newest models have nearly stopped using em dashes and most of the
+classic words, so text can pass every find-and-replace and still read as
+generated. What gives it away now is mostly shape, and that is what follows.
+
+**Don't trade the dash for a tic.** Swapping every em dash for a colon, or
+writing in nothing but commas and periods, is its own recognized pattern. Use
+the range a person uses: a parenthetical aside, the occasional semicolon, a
+question, contractions.
 
 **Add to the banned word list**: testament, underscore (as a verb), pivotal,
 multifaceted, intricate, meticulous, foster, showcase, world-class,
-enterprise-grade, "at scale", "lightning fast".
+enterprise-grade, "at scale", "lightning fast", and from the current
+generation:
+- **Praise adjectives that rate instead of describe**: "a dependable,
+  practical solution", "a thoughtful, measured approach", meaningful, steady,
+  profound, immense. Name the measurable property.
+- **Copula dodges**: "serves as", "stands as", "functions as", "boasts",
+  "offers" where "is" or "has" would do. Also "authored" for "wrote" and
+  "utilize" for "use".
+- **Model idiolect**: load-bearing, "honest take", genuinely, "key insight",
+  "that's the unlock", "sit with", "is doing a lot of work", "smoking gun".
+- **Hero formulas**: "AI-powered", "all-in-one", "Unlock the power of",
+  "Empower your team", "The future of X is here", "Built for the way you
+  work", "The modern platform for", "Get started in minutes".
 
-**The current tells** — newer than the classic list, and now the strongest
+**The current tells.** Newer than the classic list, and now the strongest
 signal, because everyone already scrubbed "delve":
-- **"Quietly"** — "quietly building", "quietly dominating", "quietly
+- **Corrective framing**: "rather than simply", "not simply", "is more than a
+  X; it", "less a X and more a Y". It corrects a claim nobody made, and it is
+  the largest single tell in current model output. State the positive claim
+  alone.
+- **Importance flags**: "this matters", "why X matters", "matters because",
+  "just as important". State the consequence.
+- **Tradeoff denial**: "without sacrificing", "without compromising". Name the
+  actual tradeoff.
+- **"Quietly"**: "quietly building", "quietly dominating", "quietly
   transforming". Adds no information and points straight at a model.
-- **"Real" as an intensifier** — "real growth", "the real reason", "real
+- **"Real" as an intensifier**: "real growth", "the real reason", "real
   value", "real impact". Emphasis the sentence hasn't earned.
-- **"Earn"** — "earn the right to", "earn trust", "earn attention".
-- **Meta-narration** — "Here's the part most people miss", "Here's the
+- **"Earn"**: "earn the right to", "earn trust", "earn attention".
+- **Meta-narration**: "Here's the part most people miss", "Here's the
   breakdown", "Let me state this as clearly as possible", "But here's the
   thing". Never announce the structure. Just write it.
+- **Fake candor**: "And honestly?", "Let that sink in", "Read that again",
+  "Full stop."
+- **The drumroll**: "The result? Devastating." "The truth?" "Plot twist:".
+  Connect the consequence to the sentence before it.
+- **Trailing participle analysis**: ", highlighting…", ", underscoring…",
+  ", ensuring…", ", reflecting a broader…". A fact gets its own sentence or
+  gets cut.
+- **Significance inflation**: "marks a pivotal moment", "setting the stage
+  for".
+- **Stock transitions**: "Looking ahead,", "what comes next", "adds another
+  layer", "Together, these", "Despite these challenges".
+- **Mannered metaphor** ("Think of it as a highway system for data") and
+  **invented labels** for a paradox or trap that exists only in this paragraph.
+- **Vague attribution and fake specifics**: "studies show", "experts say",
+  unlinked statistics, and precise-sounding details nobody can check. Link
+  every number or cut it.
 
 **Cadence and shape.** This is what gives writing away after the words are
 fixed:
 - **The manufactured-contrast aphorism** used as a section closer: "It's not X.
   It's Y." "That's not a feature. That's a promise." One is a tic. Several is a
   signature.
+- **Stacked negation**: "Not a bug. Not a feature. A design flaw." "No X, no Y,
+  just Z."
+- **Staccato**: one-sentence paragraphs and stacked fragments ("He published
+  this. Openly. In a book."). Short is fine. Uniformly short is the tell, and
+  so is every sentence landing between 8 and 20 words. One fragment per piece
+  at most.
 - **Dismissing something as "theater"** ("security theater", "productivity
   theater"). Say what the thing does or fails to do.
 - **Perfectly balanced structure**: every paragraph the same length, every list
   exactly three items, every section closing on a tidy summary sentence. Let a
   list have two items, or seven.
-- **Relentless hedging** ("can help to", "may potentially", "often tends to")
-  paired with **zero first person**. Take a position.
-- Restating the prompt in the first sentence, and a closing paragraph that adds
-  nothing ("In summary, …").
+- **Stacked hedges** ("can help to", "may potentially", "often tends to") **or
+  unearned superlatives** ("one of the best", "the most powerful"). Which one a
+  model leans on changes by generation. Both stand in for a position. Take one,
+  in first person where the voice allows.
+- **No human markers at all**: no contractions, no first person, no "pretty"
+  or "sort of", no aside, no anecdote.
+- Restating the prompt in the first sentence, a closing paragraph that adds
+  nothing ("In summary, …"), and a section literally titled "Conclusion".
 
-**CTA and UI copy**: "Get Started" (38% of AI sites), "Start Free Trial", "Try
-for Free". Name the actual action: "Scan your site", "See your score", "Run the
-first audit".
+**Formatting**
+- **Markdown where it won't render**: literal `**`, `##`, `---`, or
+  `[text](url)` in an email, a Slack message, a text, or a CMS field. Check the
+  surface before formatting anything.
+- **A bold lead-in on every bullet**, and bullets where two sentences would do.
+- Title Case In Headings. Use sentence case.
+- Emoji leading a heading or bullet (✅ 🚀 ❌, keycap digits), and arrows, "≈",
+  or box-drawing rules used as decoration.
+- **Chat residue**: "Certainly!", "I hope this helps", "Would you like me
+  to…", "Here's a more professional version". Unfilled placeholders such as
+  "[Your Name]" or "2026-XX-XX". Links that carry `utm_source=chatgpt.com` or
+  do not resolve.
+
+**CTA and UI copy**: "Get Started", "Start Free Trial", "Try for Free". Name
+the actual action: "Scan your site", "See your score", "Run the first audit".
+Skip fake intimacy too: one-word sentences ("Seriously." "Simple.") and "built
+just for you".
+
+**Social posts and comments**
+- One sentence per line, top to bottom.
+- Template hooks: "Most people think X. They're wrong. Here's why." "Here's
+  what nobody tells you." "Stop X. Start Y."
+- Comments that praise and then restate the post ("Great insights, thanks for
+  sharing"). A comment adds an opinion, a question, or a counter-example.
+- A post with no detail only its author lived through. That detail is the
+  whole reason to post.
 
 ### Email tells
 
 Email is where this matters most, because the reader knows you.
 
 - **Never open with** "I hope this email finds you well", "I hope you're doing
-  well", or "I wanted to reach out". Open with the reason you're writing.
+  well", or "I wanted to reach out". Open with the reason you're writing. A
+  specific well-wish is fine ("Hope the move went smoothly").
 - **Never close with** "Please don't hesitate to reach out", "Looking forward
-  to hearing your thoughts", or "Thanks in advance".
+  to hearing your thoughts", or "I hope this helps". "Thanks in advance" is
+  fine: people write it, and it gets replies.
+- **Send only the body.** Before anything goes out, scan for brackets,
+  asterisks, and any line addressed to the drafter.
 - **No headers, bold labels, or bullets in a short email.** A note to one person
   is prose. Bulleting something that could have been three sentences is the
   loudest tell there is.
+- **Length follows the question.** A one-line question gets the answer and one
+  clause of reason, not a comparison of options nobody asked for.
 - Don't restate what they asked before answering it.
-- **Vary sentence length hard.** Real people put a nine-word sentence next to a
-  thirty-word one, and sometimes a fragment.
+- **Complete but empty**: a subject like "Project update" or "Following up" over
+  a body that reports progress and never names the decision, the date, or what
+  changed. Name the thing in the subject and again in the first line.
+- **Take the position.** Feedback that weighs both sides and lands nowhere, and
+  a recap closer ("In short, …"), both read as generated. Stop after the ask.
+- **Stranger-level enthusiasm**: "Love it!", "Thrilled", stacked superlatives
+  with nothing specific behind them. One plain, concrete reaction.
+- **Vary sentence length, but never stack fragments.** Real people put a
+  nine-word sentence next to a thirty-word one.
 - Contractions always. "Don't", "we'll", "it's".
 - One ask per email, stated plainly, with the reason attached.
 - **Match the thread.** If they wrote three lines with no greeting, don't reply
   with four paragraphs and a salutation.
 - Sign off like a person ("Thanks," / "Best," / nothing), never "Warm regards".
+- **Thanks, praise, apologies, and condolences stay in the sender's own
+  words.** Recipients rate these as far less sincere when they read as
+  assisted, while routine factual notes are tolerated. Draft the facts and
+  keep the feeling to one plain sentence the user can make their own.
+
+**Cold outreach**
+- **Scraped-trigger openers**: "I noticed [Company] is hiring", "I came across
+  your profile and was impressed", "Loved your recent post about". Generic,
+  uncomfortably exact, or wrong.
+- **Compliment, then pitch.** Skip praise unless it is specific and true.
+- **The tidy skeleton**: context, pain point, solution, ask, in three even
+  paragraphs, with "We help companies like yours…" in the middle. PAS belongs
+  in marketing email, not in a note to one person.
+- "I know your inbox is full", "I'll be brief", "Quick question" as the
+  subject, and "open to a 15-minute call?" as the ask.
+- Follow-ups that add nothing ("circling back", "bumping this"). Two at most,
+  each carrying something new.
+- **Instead**: one verified detail and why it makes now the right time, in a
+  sentence that could go to nobody else, then a small ask ("Can I send the
+  one-pager?").
+
+### Text, chat, and DM tells
+
+A text or a Slack message is judged against how this person normally writes.
+The strongest tell here is a jump away from their own baseline. Nearly every
+reported case of someone being caught was a change in register, not a banned
+phrase.
+
+- **Match the sender's baseline first**: their casing, punctuation, emoji
+  habits, typical length, and typo rate. Read their earlier messages when they
+  are available. When they are not, keep it short and plain. Never add typos or
+  forced lowercase that isn't theirs; imitation sloppiness is its own tell.
+- **Polish out of character**: capitalized, fully punctuated, error-free
+  sentences from someone who texts in lowercase. Em dashes or semicolons in a
+  text.
+- **Length follows the message.** A one-line question gets one line. A
+  multi-paragraph answer opening with "Great question!" is the loudest signal
+  in work chat.
+- **No markdown in chat**: no headers, bold labels, bullets, or tables. Slack
+  shows the asterisks.
+- **Point-by-point replies**: a paragraph for each thing they said, each ending
+  in an open question. React to the one thing that matters. Several short
+  messages beat one composed block.
+- **Therapy register in personal messages**: "I hear you", "that's completely
+  valid", "I appreciate you sharing", every feeling acknowledged in turn, and
+  an apology that never names what was done. Say the specific thing.
+- **Ceremonial register**: formal condolence phrasing, or turning down a favor
+  in the language of "capacity".
+- Groups of three, tidy analogies, and a missed in-joke or shared reference.
+- **Forwarded oracle**: pasting model output under "Claude said:". Check it,
+  then say it briefly in your own words.
 
 ### Code tells
 
@@ -455,18 +697,53 @@ Vibe-coded output has its own smell, independent of whether it runs.
   the reason isn't already in the code.
 - **`try`/`except` around everything**, including code that cannot throw. Catch
   what you can actually handle.
+- **Symptom fixes**: weakening or deleting a test, editing the expected value,
+  `as any`, `# noqa`, a `catch` that only logs, pinning a dependency to dodge
+  an error. Fix the cause, or say plainly that it isn't fixed.
+- **A summary that claims more than the diff does.** Describe what changed, not
+  what was intended.
+- **Invented names**: config keys, API fields, and packages that don't exist,
+  and `process.env.X ?? "literal"` fallbacks that hide a missing variable.
 - **Custom error classes and a logging setup for a script that runs once.**
   Match the ceremony to the lifespan of the code.
-- **The same guard repeated** — `if (arr && arr.length > 0)` three times in one
+- **The same guard repeated**: `if (arr && arr.length > 0)` three times in one
   function. Check once, at the boundary.
+- **Not searching before writing**: near-duplicate components (`Card`,
+  `FeatureCard`, `ServiceCard`), re-implemented helpers the repo already has,
+  mixed icon libraries and naming styles, and 2,000-line components.
+- **`useEffect` plus `setState` for derived state**, and fetch-in-effect with
+  no cleanup. Derive during render; fetch through the data layer.
 - Defensive null checks on values the type system already guarantees.
+- Single-use constants and helpers, inline imports, and `try/except
+  ImportError` around a required dependency.
 - Tutorial voice: needless intermediate variables, step-by-step narration,
   `console.log("Step 1: ...")`.
 - `div` soup with no semantic elements, no `:focus-visible`, no `aria-label` on
   icon buttons, no skip link. Required elsewhere in this file; listed here
   because AI omits them by default.
-- Hardcoded hex values instead of the semantic tokens required below.
+- Hardcoded hex values instead of the semantic tokens required below,
+  200-character class strings, and tokens named for looks (`--gradient-start`)
+  instead of role.
 - Rewriting a whole file when three lines changed.
+
+### Where this comes from
+
+Researched 2026-11-29. Start here when refreshing the section:
+
+- Wikipedia, "Signs of AI writing" (word lists by model era, formatting and
+  markup signs, signs of human writing):
+  https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing
+- Graphite, "AI Tells" and its Opus 5.5 update (per-model phrase rates against
+  pre-2022 human articles): https://graphite.io/five-percent/research/ai-tells
+- Adrian Krebs, "Design slop" (1,590 Show HN sites scored for generated-UI
+  patterns): https://www.adriankrebs.ch/blog/design-slop/
+- Impeccable's anti-pattern catalog: https://impeccable.style/anti-patterns
+- Pangram, formatting signs: https://www.pangram.com/signs-of-ai-writing
+- tropes.fyi (named rhetorical tropes): https://tropes.fyi
+- Wiz, security risks in vibe-coded apps:
+  https://www.wiz.io/blog/common-security-risks-in-vibe-coded-apps
+- Hunter, "The State of Cold Email": https://hunter.io/the-state-of-cold-email
+- noslopgrenade.com (length and paste etiquette in work chat)
 
 ---
 
