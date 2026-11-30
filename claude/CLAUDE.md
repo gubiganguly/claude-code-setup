@@ -141,74 +141,33 @@ as D6." Never silently, never a paragraph about it.
 If the project has no `context/` folder yet, create it (or run `/setup`) rather
 than dropping the context on the floor.
 
-## Tech Stack & Deployment Standards
+## Tech Stack
 
 - **Frontend**: Next.js (TypeScript, App Router)
 - **Backend**: Python FastAPI
 - **Database**: PostgreSQL — always. Locally via Homebrew Postgres; in production
-  via AWS RDS PostgreSQL. Don't introduce other databases without asking.
-- **Hosting**: AWS, Amazon ECS Express Mode (Fargate) for containers, RDS for the
-  database, Terraform for infra, GitHub Actions + OIDC for CI/CD.
-- **Deploying**: use the `/deploy` skill, which drives the **AWS Deploy Kit** at
-  `$DEPLOY_KIT_DIR` (see config file below). First deploy = one bootstrap script
-  plus one `terraform apply`; every deploy after = `git push`. Never hand-roll
-  AWS infra outside that pattern.
-- **Terraform state is always remote.** Every stack uses the S3 backend with
-  locking and KMS encryption. Never create a stack with local state: it cannot be
-  shared or locked, and it stores generated passwords in cleartext on disk.
-- **Secrets never pass through Terraform.** Terraform creates the secret
-  container; the value is written with `aws secretsmanager put-secret-value`.
-  Anything supplied as a Terraform variable ends up in state in plaintext.
-- **Domains**: apps get a branded domain served by CloudFront in front of the ECS
-  Express service. The skill ASKS whether a new project should have one and what
-  it should be — it never assumes. Always share the branded URL, never the raw
-  `*.on.aws` Express URL, which Microsoft Defender flags as suspicious.
-- **Shared platform**: projects deploy onto the standing shared platform (one VPC,
-  one RDS instance with a database per project, one ECS cluster). Never
-  `terraform destroy` the platform stack — every project's database lives on it.
-  A dedicated VPC and RDS costs roughly $30/mo extra before the app runs at all,
-  so use it only when isolation is genuinely required.
-- **Sizing**: default new services to 512 CPU / 1024 MiB. Raise only on measured
-  CloudWatch CPU, never on instinct.
-- **Local disk**: Terraform and Docker both cache without limit and never clean
-  up. Two standing requirements, because together they reached 127 GB on one
-  machine:
-  - `~/.terraformrc` sets `plugin_cache_dir`, **and that directory exists**.
-    Terraform silently ignores the setting when it doesn't, and every project
-    then keeps its own ~700 MB copy of the AWS provider.
+  a managed PostgreSQL. Don't introduce other databases without asking.
+- **Hosting**: this setup has no standing hosting platform and no deploy
+  pipeline. When a project needs to go live, ask the user where it should run
+  before creating any infrastructure, and record the answer in the project
+  CLAUDE.md. Never pick a provider on your own.
+- **Local disk**: Docker caches without limit and never cleans up.
   - Docker's build cache is usually the largest thing on the disk. Check it with
     `docker system df` and clear it with `docker builder prune -af`. Its
     `RECLAIMABLE` column understates the true figure badly.
   - **Never `docker system prune --volumes`** without running `docker volume ls`
     first. Named volumes hold local dev databases and are typically 0 B
     reclaimable, so the flag destroys data to free nothing.
-  - Deleting `.terraform/` is safe; real state lives in `terraform.tfstate`
-    beside it. Deleting locally-built images (`:test`, `:local`, no registry
-    prefix) is not always safe, since they may exist nowhere else.
+  - Deleting locally-built images (`:test`, `:local`, no registry prefix) is
+    not always safe, since they may exist nowhere else.
 
-### Account-specific values live in a config file, never in this file
+### Account-specific values never go in committed files
 
-**Never write an AWS account ID, S3 bucket name, hosted zone, internal domain,
-RDS endpoint, or resource ARN into CLAUDE.md, a README, or any committed file.**
-They belong in one gitignored config file:
-
-```
-~/.claude/.aws-deploy.env          (mode 600)
-```
-
-Read it when you need those values:
-
-```bash
-. "$DEPLOY_KIT_DIR/scripts/load-config.sh"    # or: set -a; . ~/.claude/.aws-deploy.env; set +a
-```
-
-It provides `AWS_REGION`, `AWS_ACCOUNT_ID`, `TF_STATE_BUCKET`, `HOSTED_ZONE_NAME`,
-`PLATFORM_*`, and the defaults for new projects. If a value you need is missing,
-ask the user and offer to add it there — do not hardcode it, and do not echo the
-file's contents into chat or into a commit.
-
-This is what lets the same skill and the same templates be handed to a portco
-running in their own AWS account without a find-and-replace.
+**Never write an account ID, hostname, internal domain, database endpoint, or
+credential into CLAUDE.md, a README, or any committed file.** They belong in
+the project's gitignored `.env`. If a value you need is missing, ask the user
+and offer to add it there. Do not hardcode it, and do not echo the file's
+contents into chat or into a commit.
 
 ---
 
@@ -218,9 +177,9 @@ Every application we build ships with this baseline — don't ask, just include 
 
 - **Auth**: JWT-based authentication.
 - **Seed admin**: every app is seeded with one admin user by an idempotent seed.
-  The email and password come from `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` in
-  `~/.claude/.aws-deploy.env` — never hardcode them here or in a committed seed
-  file; read them from env at seed time. This account must ALWAYS have the admin
+  The email and password come from the `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD`
+  environment variables, set in the project's gitignored `.env` — never hardcode
+  them here or in a committed seed file; read them from env at seed time. This account must ALWAYS have the admin
   role: never allow it to be demoted or deleted.
 - **Password change**: every app includes an easy, discoverable change-password
   flow (e.g. in account/settings).
@@ -244,8 +203,8 @@ covered by default in every app.
 - Login returns a generic "invalid email or password" (no user enumeration),
   and login/signup/password endpoints are rate-limited (e.g. slowapi on
   FastAPI).
-- The seed admin keeps its standard credentials (from the config file, see
-  Tech Stack) in all environments, including production — a deliberate choice
+- The seed admin keeps its standard credentials (from env, see Authentication
+  above) in all environments, including production — a deliberate choice
   for convenience. Don't add forced-change or password-expiry logic to this
   account.
 
@@ -271,15 +230,16 @@ covered by default in every app.
 
 ### Secrets & config
 
-- Secrets live in env vars locally and AWS SSM/Secrets Manager in production.
-  Never committed; `.env*` is always gitignored.
+- Secrets live in env vars locally and in the hosting provider's secret store
+  in production. Never committed; `.env*` is always gitignored.
 - Never prefix a secret with `NEXT_PUBLIC_` (it ships to the browser).
 - CORS locked to the app's known origins. Never `*` with credentials.
-- HTTPS everywhere (CloudFront/ALB already provide it); cookies get `Secure`.
+- HTTPS everywhere; cookies get `Secure`.
 
 ### Infra & dependencies
 
-- RDS is never publicly accessible; security groups are least-privilege.
+- The production database is never publicly accessible; network access rules
+  are least-privilege.
 - Run `npm audit` / `pip-audit` before first deploys and when adding
   dependencies; don't ship known-critical CVEs.
 - Set basic security headers: `X-Content-Type-Options: nosniff`,
@@ -1386,7 +1346,7 @@ Every response ends with these three, in this order.
 - **`**TLDR**`**: 1-3 short sentences summarizing what was done, found, or
   decided. Plain language, no jargon. Every response, even short ones.
 - **`**Next step**`**: one concrete recommended action, the single most
-  valuable thing to do next (e.g. "test the flow on staging", "run /deploy",
+  valuable thing to do next (e.g. "test the flow on staging", "run /checkpoint",
   "add X to Y"). One suggestion, not a list. If there's genuinely nothing to do
   next, say so rather than inventing one.
 - **`**Blockers**`**: what stands between here and that next step. Answer the
